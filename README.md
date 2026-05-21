@@ -1,6 +1,6 @@
 # Daily Dashboard — Silver Edition
 
-A premium productivity dashboard inspired by Apple’s silver MacBook aesthetic. Built with Next.js, React, Tailwind CSS, and shadcn/ui.
+A premium productivity dashboard inspired by the lack of simple tools needed to manage daily tasks. Built with Next.js, React, Tailwind CSS, and shadcn/ui.
 
 ## Features
 
@@ -19,7 +19,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open https://daily-dashboard-ashy.vercel.app
 
 ## Navigation
 
