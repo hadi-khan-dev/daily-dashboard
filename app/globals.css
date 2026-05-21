@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #ebe6dc;
+  --foreground: #1a1814;
+  --parchment: #f7f3eb;
+  --cream: #ede8df;
+  --stone: #7a7368;
+  --charcoal: #1a1814;
+  --forest: #2a4035;
+  --moss: #3a5548;
+  --mahogany: #5c4033;
+  --brass: #9a7b4f;
+  --gold: #b8956b;
+  --gold-light: #d4b896;
+  --slate: #4a4844;
+  --border: rgba(92, 64, 51, 0.18);
+  --border-subtle: rgba(92, 64, 51, 0.09);
+  --border-gold: rgba(154, 123, 79, 0.35);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-cormorant);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(92, 64, 51, 0.25) transparent;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-cormorant), Georgia, "Times New Roman", serif;
+}
+
+.paper-bg {
+  background-color: var(--background);
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 100% 70% at 50% -15%, rgba(247, 243, 235, 0.95), transparent 55%),
+    radial-gradient(ellipse 60% 50% at 100% 20%, rgba(42, 64, 53, 0.07), transparent),
+    radial-gradient(ellipse 50% 40% at 0% 90%, rgba(92, 64, 51, 0.08), transparent),
+    linear-gradient(175deg, #f0ebe3 0%, #ebe6dc 45%, #e0d9ce 100%);
+}
+
+.vintage-card {
+  position: relative;
+  background: linear-gradient(
+    168deg,
+    rgba(252, 249, 243, 0.98) 0%,
+    rgba(237, 232, 223, 0.96) 50%,
+    rgba(230, 224, 214, 0.94) 100%
+  );
+  border: 1px solid var(--border);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset,
+    0 1px 0 rgba(212, 184, 150, 0.2) inset,
+    0 8px 32px rgba(26, 24, 20, 0.07),
+    0 2px 8px rgba(92, 64, 51, 0.06);
+}
+
+.vintage-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.25rem;
+  right: 1.25rem;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold-light) 20%,
+    var(--brass) 50%,
+    var(--gold-light) 80%,
+    transparent
+  );
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.lux-frame {
+  box-shadow:
+    0 0 0 1px var(--border-gold),
+    0 0 0 4px rgba(247, 243, 235, 0.5),
+    0 12px 40px rgba(26, 24, 20, 0.1);
+}
+
+.vintage-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(252, 249, 243, 0.98) 0%,
+    rgba(240, 235, 227, 0.96) 100%
+  );
+  border: 1px solid var(--border);
+  box-shadow:
+    0 0 0 1px rgba(212, 184, 150, 0.15) inset,
+    0 8px 32px rgba(26, 24, 20, 0.08);
+}
+
+.lux-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--border) 15%,
+    var(--brass) 50%,
+    var(--border) 85%,
+    transparent
+  );
+}
+
+.lux-column-header {
+  border-bottom: 2px solid var(--border-subtle);
+  background: linear-gradient(180deg, rgba(247, 243, 235, 0.9), rgba(237, 232, 223, 0.5));
+}
+
+.lux-column-header.is-today {
+  border-bottom-color: var(--brass);
+  background: linear-gradient(180deg, rgba(42, 64, 53, 0.06), rgba(247, 243, 235, 0.6));
+}
+
+.planner-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(247, 243, 235, 0.5));
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 3px rgba(26, 24, 20, 0.05);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
