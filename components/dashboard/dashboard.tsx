@@ -2,6 +2,7 @@
 
 import { useDashboardData } from "@/hooks/use-dashboard-data";
 
+import { AssistantPanel } from "./assistant-panel";
 import { CalendarBoard } from "./calendar-board";
 import { Header } from "./header";
 import { HabitTracker } from "./habit-tracker";
@@ -39,6 +40,7 @@ export function Dashboard() {
     deleteAppointment,
     addCalendarEntry,
     deleteCalendarEntry,
+    data,
   } = useDashboardData();
 
   if (!hydrated) {
@@ -133,6 +135,8 @@ export function Dashboard() {
             />
           </section>
         )}
+
+        <AssistantPanel data={data} />
 
         <footer className="mt-12 text-center">
           <div className="lux-divider mx-auto mb-3 max-w-xs" />

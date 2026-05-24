@@ -8,6 +8,7 @@ A premium productivity dashboard inspired by the lack of simple tools needed to 
 - **Weekly planner** — Add tasks per weekday; syncs to daily view on that day
 - **Editable schedule** — Add, edit, delete appointments with time picker
 - **Monthly calendar** — Modal with day selection, events/tasks per date
+- **AI Assistant** — Ask about today’s plan, monthly calendar, missed tasks, habits (needs `OPENAI_API_KEY`)
 - **Auto-save** — Every section saves instantly (tasks, habits, weekly, calendar, schedule, notes)
 - **localStorage** — Works on deploy (same browser/device)
 - **Optional cloud sync** — Upstash Redis for cross-device backup (see `.env.example`)
